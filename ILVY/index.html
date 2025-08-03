@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>I Love You</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background-color: #fccfdd;
+      font-family: 'Comic Sans MS';
+      -webkit-tap-highlight-color: transparent;
+      overflow: hidden;
+    }
+
+    .bubble {
+      position: absolute;
+      padding: 10px 16px;
+      background: rgba(214, 51, 100, 0.85);
+      color: #fff;
+      border-radius: 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      animation: floatUp 5s linear forwards;
+      font-size: 1rem;
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      z-index: 999;
+      transform-origin: center bottom;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    #tocaPantalla {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: #d63364;
+      color: white;
+      padding: 20px 30px;
+      border-radius: 20px;
+      font-size: 1.2rem;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+      animation: parpadeo 1.5s infinite;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    @keyframes parpadeo {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="tocaPantalla">Toca la pantalla</div>
+
+  <script>
+    const mensajes = [
+      "Te amo", "Te amo muuucho", "Siepre vas a ser tú", "I Love You", "Me encantas", "Me haces muy feliz",
+      "Eres mi pensamiento favorito", "Estoy enamorada de ti", "Te amoooooooo", "Te amooo", "Mi niño de ojos bonitos",
+      "Adoro tu sonrisa", "El amor de mi vida", "Mi cielito", "Te quieroooooooooo", "Eres lo mejor que me pudo pasar",
+      "❤❤", "💕", "Te amo taaaaanto", "💗", "Eres un encanto", "Te mando un besito", "Te mando un abracito",
+      "Nos volveremos a ver, lo prometo", "❤", "No me canso de decirte que te amo", "Mi vida", "Te amoo, Estebancito",
+      "Te adoro", "Te quiero mucho", "Te extraño", "Tqm", "Te amo demasiado, mi niño", "Bonito", "Lindo", "Guapo",
+      "Eres lo mejor de mi vida", "Te amito", "Mi pequeño", "Volim Te", "Te quiero en demasía", "Amor", "El primero y el único"
+    ];
+
+    let iniciado = false;
+    let intervaloID = null;
+
+    function crearBurbuja(x = null, y = null) {
+      const burbuja = document.createElement("div");
+      burbuja.className = "bubble";
+      burbuja.textContent = mensajes[Math.floor(Math.random() * mensajes.length)];
+
+      const fontSize = Math.random() * 8 + 14;
+      burbuja.style.fontSize = fontSize + "px";
+
+      // Límites para evitar que se salga
+      const maxX = window.innerWidth - fontSize * 5;
+      const maxY = window.innerHeight - fontSize * 2;
+
+      if (x !== null && y !== null) {
+        x = Math.min(x, maxX);
+        y = Math.min(y, maxY);
+        burbuja.style.left = (x - fontSize * 2) + "px";
+        burbuja.style.top = (y - fontSize) + "px";
+      } else {
+        burbuja.style.left = (Math.random() * 60 + 15) + "vw";
+        burbuja.style.top = "100vh";
+      }
+
+      document.body.appendChild(burbuja);
+
+      setTimeout(() => {
+        burbuja.remove();
+      }, 5000);
+    }
+
+    function iniciarBurbujas() {
+      if (!iniciado) {
+        iniciado = true;
+        const indicador = document.getElementById("tocaPantalla");
+        if (indicador) indicador.style.display = "none";
+        intervaloID = setInterval(crearBurbuja, 700);
+      }
+    }
+
+    function manejarToque(event) {
+      if (!iniciado) iniciarBurbujas();
+
+      let x, y;
+      if (event.touches && event.touches.length > 0) {
+        x = event.touches[0].clientX;
+        y = event.touches[0].clientY;
+      } else {
+        x = event.clientX;
+        y = event.clientY;
+      }
+
+      crearBurbuja(x, y);
+    }
+
+    document.addEventListener("click", manejarToque);
+    document.addEventListener("touchstart", manejarToque);
+  </script>
+</body>
+</html>
